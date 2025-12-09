@@ -29,10 +29,18 @@ let databaseConnection = mongoose.connect("mongodb://localhost:27017/OnlineTutor
 
 
 
+
+
 // creating express object to get the access and creating for the end points
 let OnlineTutorApp = express();
 //this is used to get data chunk b chunk and add it in the request body
 OnlineTutorApp.use(express.json());
+
+// 
+OnlineTutorApp.get("/users", (req, res) =>{
+    res.send("welcome to online tutor and student community project");
+    
+});
 
 //post request for student registration
 OnlineTutorApp.post("/studentRegistration", (req, res) => {
